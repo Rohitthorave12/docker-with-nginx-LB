@@ -1,0 +1,33 @@
+
+services:
+  nginx:
+    build: .
+    container_name: nginx-lib
+    ports:
+      - "80:80"
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+    restart: always
+
+  backend1:
+    image: ghcr.io/benc-uk/python-demoapp:latest
+    container_name: backend1
+    expose:
+      - "5000"
+    restart: always
+
+  backend2:
+    image: ghcr.io/benc-uk/python-demoapp:latest
+    container_name: backend2
+    expose:
+      - "5001"
+    restart: always
+
+  backend3:
+    image: ghcr.io/benc-uk/python-demoapp:latest
+    container_name: backend3
+    expose:
+      - "5002"
+    restart: always
